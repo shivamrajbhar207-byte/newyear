@@ -1,105 +1,83 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Happy New Year 2026</title>
+<title>UP Board Result 2026</title>
 
 <style>
 body{
-    margin:0;
-    overflow:hidden;
-    text-align:center;
-    font-family: Arial, sans-serif;
-    background: radial-gradient(circle, #1a0026, #000);
-    color:white;
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
 }
 
-/* Text */
-h1{
-    margin-top:80px;
-    font-size:42px;
-    color:#ffd700;
-}
-h2{
-    margin-top:10px;
-    font-size:26px;
-    color:#00ffcc;
-}
-p{
-    font-size:20px;
+.box{
+margin-top:100px;
+background:white;
+padding:20px;
+border-radius:10px;
+width:320px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0 0 10px gray;
 }
 
-/* Input & Button */
-input{
-    padding:10px;
-    font-size:18px;
-    border-radius:8px;
-    border:none;
-    margin-top:15px;
-}
 button{
-    margin-top:20px;
-    padding:12px 25px;
-    font-size:18px;
-    background:#00c853;
-    color:white;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
+background:green;
+color:white;
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:5px;
 }
 
-/* Fireworks */
-.firework{
-    position:absolute;
-    width:6px;
-    height:6px;
-    background:white;
-    border-radius:50%;
-    animation: explode 1.5s infinite;
-}
-
-@keyframes explode{
-    0%{transform:scale(0); opacity:1;}
-    100%{transform:scale(20); opacity:0;}
+.result{
+margin-top:20px;
+background:#e8ffe8;
+padding:15px;
+border-radius:8px;
+display:none;
 }
 </style>
+
 </head>
 
 <body>
 
-<h1>🎆 Happy New Year 2026 🎆</h1>
-<h2>🕉️ जय श्री राम | जय महाकाल 🕉️</h2>
-<p>आपके जीवन में सुख, शांति और सफलता आए</p>
+<div class="box">
 
-<input type="text" id="name" placeholder="अपना नाम लिखो">
-<br>
-<button onclick="share()">WhatsApp पर भेजें</button>
+<h2>UP Board Result 2026</h2>
+
+<input type="text" id="roll" placeholder="Roll Number">
+
+<br><br>
+
+<button onclick="showResult()">Check Result</button>
+
+<div class="result" id="resultBox">
+
+<h3>Result</h3>
+<p>Name: Shivam Rajbhar</p>
+<p>Hindi: 78</p>
+<p>English: 72</p>
+<p>Math: 80</p>
+<p>Science: 75</p>
+<p>Status: PASS</p>
+
+</div>
+
+</div>
 
 <script>
-/* WhatsApp Share */
-function share(){
-    var name=document.getElementById("name").value;
-    if(name===""){ alert("नाम लिखो 😊"); return; }
+function showResult(){
+var roll=document.getElementById("roll").value;
 
-    var msg="🎆 Happy New Year 2026 🎆%0A" +
-            "🕉️ जय श्री राम | जय महाकाल 🕉️%0A%0A" +
-            "आपको नए साल की शुभकामनाएँ 🌟%0A%0A" +
-            "भेजने वाला: " + name;
-
-    window.open("https://wa.me/?text="+msg,"_blank");
+if(roll==""){
+alert("Roll Number डालें");
 }
-
-/* Fireworks Effect */
-setInterval(()=>{
-    let f=document.createElement("div");
-    f.className="firework";
-    f.style.left=Math.random()*window.innerWidth+"px";
-    f.style.top=Math.random()*window.innerHeight+"px";
-    f.style.backgroundColor=
-      "hsl("+Math.random()*360+",100%,50%)";
-    document.body.appendChild(f);
-    setTimeout(()=>f.remove(),1500);
-},300);
+else{
+document.getElementById("resultBox").style.display="block";
+}
+}
 </script>
 
 </body>
